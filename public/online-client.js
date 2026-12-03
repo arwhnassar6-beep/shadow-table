@@ -86,10 +86,15 @@
     sendChat: (text) => socket.emit("table-chat", { code: onlineCode, text }),
     sendMafiaChat: (text) => socket.emit("mafia-chat", { code: onlineCode, text }),
     sendReaction: (emoji) => socket.emit("table-reaction", { code: onlineCode, emoji }),
-    toggleVoice: async (enabled) => {
+    toggleVoice: async (enabled, peerIds = []) => {
       if (enabled) {
         await ensureMicStream();
-        for (const pc of peers.values()) localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
+        localStream.getTracks().forEach((t) => (t.enabled = true));
+        for (const pid of peerIds) {
+          if (pid !== mySocketId && !peers.has(pid)) {
+            await createPeer(pid, true);
+          }
+        }
       } else if (localStream) {
         localStream.getTracks().forEach((t) => (t.enabled = false));
       }
