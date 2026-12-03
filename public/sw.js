@@ -1,4 +1,4 @@
-const CACHE_NAME = "shadow-table-v2";
+const CACHE_NAME = "shadow-table-v6";
 const ASSETS = ["/", "/index.html", "/manifest.json", "/icon-192.jpg", "/icon-512.jpg", "/online-client.js"];
 
 self.addEventListener("install", (e) => {
