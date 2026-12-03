@@ -1,0 +1,13 @@
+{
+  "name": "mafia-noir-online",
+  "version": "1.0.0",
+  "description": "Mafia Noir Online Multiplayer Server with Socket.io & WebRTC Voice Signaling",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
